@@ -947,7 +947,7 @@ function getReg(){ try{ const r=JSON.parse(localStorage.getItem("mol_reg")||"nul
 let REG=getReg();
 const REF_IN=(()=>{ try{ const r=(new URLSearchParams(location.search).get("ref")||"").replace(/[^A-Za-z0-9]/g,"").toUpperCase().slice(0,12); if(r) localStorage.setItem("mol_ref",r); return r||localStorage.getItem("mol_ref")||""; }catch(e){ return ""; } })();
 try{ if(REG || sessionStorage.getItem("demo_authed")==="1"){ state.authed=true; state.view="projects"; } }catch(e){ if(REG){ state.authed=true; state.view="projects"; } }
-try{ if(!state.authed && new URLSearchParams(location.search).get("ref")) state.who="new"; }catch(e){}
+try{ const qp=new URLSearchParams(location.search); if(!state.authed && (qp.get("ref")||qp.has("join"))) state.who="new"; if(!state.authed && qp.has("login")) state.who="member"; }catch(e){}
 
 function go(view, extra={}){ if(!state.authed && !["login","otp","idlogin"].includes(view)) view="login"; Object.assign(state,{view},extra); render(); window.scrollTo(0,0); }
 function logout(){ state.authed=false; state.who=null; REG=null; try{sessionStorage.removeItem("demo_authed"); sessionStorage.removeItem("demo_ava4"); localStorage.removeItem("mol_reg"); localStorage.removeItem("mol_ava")}catch(e){} state.ava=null; go("login"); }
